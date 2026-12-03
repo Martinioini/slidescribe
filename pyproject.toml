@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slidescribe"
+version = "0.1.0"
+description = "Transcribe lecture recordings locally, match them to the slides, and add everything the professor said to the slide PDF."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf>=1.24",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+    "markdown>=3.5",
+    "gradio>=5.0",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.60"]
+openai = ["openai>=1.30"]
+faster-whisper = ["faster-whisper>=1.0"]
+all = ["anthropic>=0.60", "openai>=1.30"]
+
+[project.scripts]
+slidescribe = "slidescribe.cli:main"
+slidescribe-ui = "slidescribe.app:main"
+
+[tool.setuptools]
+packages = ["slidescribe"]
