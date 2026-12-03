@@ -44,7 +44,7 @@ brew install git ffmpeg cmake python                              # macOS
 #    Windows: use WSL2 (Ubuntu) and follow the Ubuntu line.
 
 # 2. Get the code and install
-git clone https://github.com/<OWNER>/slidescribe && cd slidescribe
+git clone https://github.com/Martinioini/slidescribe && cd slidescribe
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[all]"
 
