@@ -78,9 +78,38 @@ Speed on an RX 6700 XT with ROCm: a 90-minute lecture takes about 3 min to align
 
 | Option | Flag | Cost | Needs |
 |---|---|---|---|
+| **Claude Code (no API key)** | see below | included in a Claude subscription | [Claude Code](https://claude.com/claude-code) |
 | Raw transcript only | `--llm none` (default) | free, offline | nothing |
 | Local LLM | `--llm openai --llm-model qwen2.5:14b` | free | [Ollama](https://ollama.com) or any OpenAI-compatible server (`--llm-url`) |
 | Claude | `--llm claude` | a few cents per lecture | `ANTHROPIC_API_KEY` from console.anthropic.com |
+
+### Notes with Claude Code (no API key)
+
+If you have a Claude subscription, you can let Claude Code write the notes instead of using the API:
+
+```bash
+# 1. Transcribe and align only (no LLM)
+slidescribe transcribe --slides slides/*.pdf --lectures recordings/*.mkv -o out/ --lang en
+
+# 2. Open Claude Code in the repo folder and ask, for example:
+#    "Read out/transcripts/*.slides.md and out/notes/*.json and, for each deck, write
+#     out/drafts/<deck>.md with the notes for each slide in English, using the format
+#     described in scripts/apply_drafts.py"
+
+# 3. Put the drafts into the notes and build the PDFs
+python scripts/apply_drafts.py out/
+slidescribe render -o out/ --notes-lang English
+```
+
+Draft format (`out/drafts/<deck>.md`, same name as the deck):
+
+```
+<!-- slide:5 -->
+- notes for slide 5 (1-based)
+
+<!-- after:5 -->
+- what was said off-slide after slide 5 (after:0 = before slide 1)
+```
 
 ## Use
 
